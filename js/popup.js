@@ -14,6 +14,7 @@
     telemetryCard: $('telemetryCard'),
     liveStage: $('liveStage'),
     completeStage: $('completeStage'),
+    errorStage: $('errorStage'),
     resultQuality: $('resultQuality'),
     resDown: $('resDown'),
     resUp: $('resUp'),
@@ -65,7 +66,7 @@
   }
 
   function setButtonState(state) {
-    el.btnAction.className = 'action-btn ' + state;
+    el.btnAction.className = 'action-btn ' + (state === 'retry' ? 'primary' : state);
     if (state === 'cancel') {
       el.actionIcon.innerHTML = ICONS.cancel;
       el.btnActionText.textContent = 'Abort Test';
@@ -73,6 +74,10 @@
     } else if (state === 'secondary') {
       el.actionIcon.innerHTML = ICONS.refresh;
       el.btnActionText.textContent = 'Run Again';
+      if (el.kbdHint) el.kbdHint.textContent = 'Space';
+    } else if (state === 'retry') {
+      el.actionIcon.innerHTML = ICONS.refresh;
+      el.btnActionText.textContent = 'Retry Speed Test';
       if (el.kbdHint) el.kbdHint.textContent = 'Space';
     } else {
       el.actionIcon.innerHTML = ICONS.play;
@@ -94,13 +99,13 @@
     el.speed.textContent = '0.00';
     el.unit.textContent = 'Mbps';
     el.timeElapsed.textContent = '00:00';
-    el.err.classList.add('hidden');
     el.telemetryGrid.classList.remove('hidden');
     el.liveStage.classList.remove('hidden');
     el.completeStage.classList.add('hidden');
+    el.errorStage.classList.add('hidden');
     el.resultQuality.classList.add('hidden');
     el.phase.classList.remove('hidden');
-    el.telemetryCard.classList.remove('complete', 'testing');
+    el.telemetryCard.classList.remove('complete', 'testing', 'error');
     [el.mPing, el.mDown, el.mUp].forEach((m) => m.classList.remove('done'));
   }
 
@@ -200,26 +205,38 @@
       const quality = getQualityInfo(down);
       el.resultQuality.textContent = quality.label;
       el.resultQuality.className = 'state-pill ' + quality.cls;
-      finish(true);
+      finish('success');
     } catch (e) {
       stopTimer();
       if (e && e.name === 'AbortError') {
-        finish(false);
+        finish('abort');
       } else {
-        el.err.textContent = 'Benchmark failed: check your network connection.';
-        el.err.classList.remove('hidden');
-        finish(false);
+        el.err.textContent = 'Check your internet connection and try again.';
+        finish('error');
       }
     }
   }
 
-  function finish(success) {
+  function finish(outcome) {
     running = false;
     test = null;
     setActive(null);
     el.telemetryCard.classList.remove('testing');
-    if (success) {
+    if (outcome === 'success') {
       setButtonState('secondary');
+    } else if (outcome === 'error') {
+      gauge.reset();
+      gauge.setMode('download');
+      el.liveStage.classList.add('hidden');
+      el.completeStage.classList.add('hidden');
+      el.errorStage.classList.remove('hidden');
+      el.telemetryCard.classList.add('error');
+      el.phase.classList.remove('hidden');
+      el.phase.textContent = 'ERROR';
+      el.phase.className = 'state-pill error';
+      el.statusIndicator.className = 'status-indicator error';
+      el.connStatus.textContent = 'Connection Failed';
+      setButtonState('retry');
     } else {
       gauge.reset();
       gauge.setMode('download');

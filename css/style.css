@@ -22,6 +22,10 @@
   --status-testing: #f59e0b;
   --status-testing-surface: rgba(245, 158, 11, 0.12);
   --status-testing-border: rgba(245, 158, 11, 0.35);
+  --status-error: #ef4444;
+  --status-error-surface: rgba(239, 68, 68, 0.13);
+  --status-error-border: rgba(239, 68, 68, 0.4);
+  --status-error-glow: rgba(239, 68, 68, 0.24);
   --progress-bg: #1c1c20;
   --progress-fill: #06b6d4;
   --down: #06b6d4;
@@ -71,6 +75,10 @@
   --status-testing: #d97706;
   --status-testing-surface: rgba(217, 119, 6, 0.1);
   --status-testing-border: rgba(217, 119, 6, 0.3);
+  --status-error: #dc2626;
+  --status-error-surface: rgba(220, 38, 38, 0.1);
+  --status-error-border: rgba(220, 38, 38, 0.35);
+  --status-error-glow: rgba(220, 38, 38, 0.18);
   --progress-bg: #e2e8f0;
   --progress-fill: #0891b2;
   --down: #0891b2;
@@ -253,6 +261,17 @@ button {
   background: var(--status-ready);
 }
 
+.status-indicator.error {
+  color: var(--status-error);
+  background: var(--status-error-surface);
+  border-color: var(--status-error-border);
+  box-shadow: 0 0 14px var(--status-error-glow);
+}
+
+.status-indicator.error .status-pip {
+  background: var(--status-error);
+}
+
 @keyframes pipSpin {
   to { transform: rotate(360deg); }
 }
@@ -389,6 +408,12 @@ button {
   box-shadow: 0 0 0 1px var(--status-success-surface);
 }
 
+.telemetry-card.error {
+  border-color: var(--status-error-border);
+  box-shadow: 0 0 0 1px var(--status-error-surface), 0 10px 26px -12px var(--status-error-glow);
+  animation: errorShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
 .telemetry-status-row {
   width: 100%;
   display: flex;
@@ -425,6 +450,12 @@ button {
   color: var(--status-ready);
   border-color: var(--status-success-border);
   background: var(--status-success-surface);
+}
+
+.state-pill.error {
+  color: var(--status-error);
+  border-color: var(--status-error-border);
+  background: var(--status-error-surface);
 }
 
 .state-pill.rating-excellent,
@@ -822,16 +853,65 @@ button {
   right: 12px;
 }
 
-.error-strip {
-  margin-top: 8px;
-  font-size: 11px;
-  font-family: var(--mono-font);
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  padding: 6px 10px;
-  border-radius: 6px;
+/* Centered Error Stage inside Telemetry Card */
+.error-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  padding: 6px 8px 4px;
+  gap: 8px;
+  animation: errorFadeIn 0.22s ease-out both;
+}
+
+.error-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--status-error);
+  background: var(--status-error-surface);
+  border: 1.5px solid var(--status-error-border);
+  box-shadow: 0 0 18px var(--status-error-glow);
+}
+
+.error-badge svg {
+  width: 24px;
+  height: 24px;
+}
+
+.error-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--status-error);
+  line-height: 1.2;
+}
+
+.error-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  max-width: 260px;
+}
+
+@keyframes errorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes errorShake {
+  15%, 85% { transform: translateX(-2px); }
+  30%, 70% { transform: translateX(3px); }
+  45%, 55% { transform: translateX(-3px); }
 }
 
 /* ================= Diagnostics Footer ================= */

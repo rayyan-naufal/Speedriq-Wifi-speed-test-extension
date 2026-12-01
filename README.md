@@ -1,11 +1,11 @@
-# Netflow WiFi Speedtest Extension
+# Speedriq WiFi Speedtest Extension
 
-**NetFlow** is a fast, lightweight browser extension that lets you check your WiFi and internet speed right from your toolbar—no extra tabs, ads, or clutter.
+**Speedriq** is a fast, lightweight browser extension that lets you check your WiFi and internet speed right from your toolbar—no extra tabs, ads, or clutter.
 
 <p align="center">
-  <img src="screenshots/dark-mode.png" alt="NetFlow Dark Mode" width="250" />
+  <img src="screenshots/dark-mode.png" alt="Speedriq Dark Mode" width="250" />
   &nbsp;&nbsp;
-  <img src="screenshots/light-mode.png" alt="NetFlow Light Mode" width="250" />
+  <img src="screenshots/light-mode.png" alt="Speedriq Light Mode" width="250" />
 </p>
 
 ## What It Does
@@ -22,7 +22,7 @@
 2. Open `chrome://extensions` in Chrome (or any Chromium-based browser like Edge or Brave).
 3. Turn on **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and choose the downloaded folder.
-5. Pin **NetFlow** to your toolbar and click its icon to start testing.
+5. Pin **Speedriq** to your toolbar and click its icon to start testing.
 
 ## Under the Hood (Technical Notes)
 

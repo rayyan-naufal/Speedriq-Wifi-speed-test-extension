@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <title>Network Telemetry</title>
+  <title>Speedriq — Network Telemetry</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -18,7 +18,7 @@
         </svg>
       </div>
       <div class="brand-meta">
-        <span class="brand-name">NetFlow</span>
+        <span class="brand-name">Speedriq</span>
         <span class="brand-version">v1.2 · telemetry</span>
       </div>
     </div>
@@ -161,6 +161,19 @@
           </div>
         </div>
       </div>
+
+      <!-- Error State View (Centered inside Telemetry Card) -->
+      <div class="error-stage hidden" id="errorStage" role="alert">
+        <div class="error-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v4.5"/>
+            <circle cx="12" cy="16.2" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h2 class="error-title">Benchmark Failed</h2>
+        <p class="error-desc" id="errorMsg">Check your internet connection and try again.</p>
+      </div>
     </div>
 
     <!-- Tactile Action Button outside Telemetry Card -->
@@ -173,8 +186,6 @@
       <span id="btnActionText">Run Speed Test</span>
       <kbd class="kbd-hint" id="kbdHint">Space</kbd>
     </button>
-
-    <div id="errorMsg" class="error-strip hidden"></div>
   </main>
 
   <!-- Footer Diagnostics Bar -->

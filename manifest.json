@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "WiFi & Internet Speed Test",
+  "name": "Speedriq — WiFi & Internet Speed Test",
   "version": "1.2.0",
   "description": "Lightweight, native network speed telemetry (Latency, Jitter, Download, Upload) powered by Cloudflare Edge.",
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Speed Test",
+    "default_title": "Speedriq",
     "default_icon": {
       "16": "icons/icon-16.png",
       "48": "icons/icon-48.png",
